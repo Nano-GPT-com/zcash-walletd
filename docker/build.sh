@@ -2,4 +2,4 @@
 
 # Call this script from root directory!
 
-docker build -t hhanh00/zcash-walletd:latest -f docker/Dockerfile .
+docker build --platform linux/amd64 -t ghcr.io/nano-gpt-com/zcash-walletd:latest -f docker/Dockerfile .

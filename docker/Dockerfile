@@ -1,21 +1,24 @@
 #syntax=docker/dockerfile:1.2
-FROM rust:latest as builder
+FROM rust:1.95.0-bookworm AS builder
 
 RUN rustup component add rustfmt
-COPY . /zcash-walletd
 
-RUN cd /zcash-walletd && cargo build --release
+WORKDIR /zcash-walletd
+COPY . .
 
-FROM debian:latest
+RUN cargo build --locked --release
 
-RUN apt-get update && apt-get install -y --no-install-recommends sqlite3 ca-certificates
-RUN update-ca-certificates
+FROM debian:bookworm-slim
 
-COPY --from=builder /zcash-walletd/target/release/zcash-walletd ./root
-COPY --from=builder /zcash-walletd/Rocket.toml ./root
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends sqlite3 ca-certificates \
+    && update-ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY --from=builder /zcash-walletd/target/release/zcash-walletd /usr/local/bin/zcash-walletd
+COPY --from=builder /zcash-walletd/Rocket.toml /root/Rocket.toml
 
 WORKDIR /root
-ENV PATH $PATH:/root
 ENV RUST_LOG info
 VOLUME /data
 

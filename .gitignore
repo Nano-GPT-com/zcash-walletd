@@ -7,3 +7,6 @@ rpc.tpl
 *.db
 node_modules/
 docs/
+!docs/
+docs/*
+!docs/ironwood-upgrade-runbook.md
