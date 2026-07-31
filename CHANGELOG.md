@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.1.10](https://github.com/Nano-GPT-com/zcash-walletd/compare/a812905...zcash-walletd-v1.1.10) (2026-07-31)
+
+
+### Bug Fixes
+
+* add NU6.3/Ironwood transaction scanning and per-pool note positions ([#1](https://github.com/Nano-GPT-com/zcash-walletd/pull/1))
+* return an error instead of panicking when a transfer lookup has no results
+
+
+### Continuous Integration
+
+* publish NanoGPT `linux/amd64` release images to GHCR
+* keep fork pull-request checks useful when the upstream private regtest package is unavailable
+
 ## [1.1.9](https://github.com/hhanh00/zcash-walletd/compare/zcash-walletd-v1.1.8...zcash-walletd-v1.1.9) (2026-06-12)
 
 
