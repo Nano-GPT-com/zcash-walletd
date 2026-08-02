@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.1.11](https://github.com/Nano-GPT-com/zcash-walletd/compare/zcash-walletd-v1.1.10...zcash-walletd-v1.1.11) (2026-08-02)
+
+
+### Bug Fixes
+
+* recover cleanly from reorgs when scan checkpoints are sparse
+* replay stale wallet transactions at startup so receive notifications are restored
+
 ## [1.1.10](https://github.com/Nano-GPT-com/zcash-walletd/compare/a812905...zcash-walletd-v1.1.10) (2026-07-31)
 
 
